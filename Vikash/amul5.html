@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amul - The Taste of India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-red: #e4002b;
+            --primary-blue: #0066b3;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #c40024;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .top-bar {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .top-links a {
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        
+        .top-links a:hover {
+            color: #ffcc00;
+        }
+        
+        .main-header {
+            padding: 15px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+        }
+        
+        .logo-text {
+            margin-left: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+        
+        .search-bar {
+            display: flex;
+            width: 40%;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .search-bar button {
+            padding: 0 20px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background-color: #005599;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .user-actions a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            transition: color 0.3s;
+        }
+        
+        .user-actions a:hover {
+            color: var(--primary-red);
+        }
+        
+        .user-actions i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--primary-red);
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--white);
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background-color: #c40024;
+        }
+        
+        .dropdown {
+            position: absolute;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            display: none;
+            z-index: 10;
+            border-radius: 0 0 4px 4px;
+            overflow: hidden;
+        }
+        
+        .dropdown a {
+            color: var(--dark-gray);
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dropdown a:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-img {
+            height: 220px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            max-width: 80%;
+            max-height: 80%;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+            font-size: 1.3rem;
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--primary-red);
+            font-size: 1.2rem;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
+        .about-image {
+            flex: 1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .testimonial {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin: 0 20px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(to right, var(--primary-red), var(--primary-blue));
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 0 25px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #005599;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-red);
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary-red);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .search-bar {
+                width: 30%;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+            }
+            
+            .search-bar {
+                width: 80%;
+                order: 3;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links li {
+                flex: 1 0 50%;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links li {
+                flex: 1 0 100%;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +91 79 2658 3131</span>
+                </div>
+                <div class="top-links">
+                    <a href="https://storelocator.amul.in/"><i class="fas fa-map-marker-alt"></i> Store Locator</a>
+                    <a href="https://amul.com/m/faqs-on-amul"><i class="fas fa-question-circle"></i> FAQ</a>
+                    <a href="https://amul.com/m/feedback"><i class="fas fa-comment"></i> Feedback</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <img src="C:\Users\Vikash\OneDrive\Desktop\Vikash\ChatGPT Image Sep 29, 2025, 01_13_28 PM.png" alt="Amul Logo">
+                        <div class="logo-text">Amul</div>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search products...amul">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="user-actions">
+                        <a href="#">
+                            <i class="fas fa-user"></i>
+                            <span>Account</span>
+                        </a>
+                        <a href="https://shop.amul.com/en/">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Cart (0)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="file:///C:/Users/Vikash/OneDrive/Desktop/Vikash/amul5.html#">Home</a></li>
+                    <li>
+                        <a href="https://amul.com/m/brands">Products <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown">
+                            <a href="https://amul.com/products/milk.php">Milk & Milk Products</a>
+                            <a href="https://amul.com/products/butter.php">Butter & Ghee</a>
+                            <a href="https://amul.com/products/cheese.php">Cheese</a>
+                            <a href="https://amul.com/products/icecream.php">Ice Cream</a>
+                            <a href="https://amul.com/products/chocolate.php">Chocolate & Confectionery</a>
+                            <a href="https://amul.com/products/beverage-range.php">Beverages</a>
+                        </div>
+                    </li>
+                    <li><a href="https://amul.com/m/recipes">Recipes</a></li>
+                    <li><a href="https://amul.com/m/amul-topical-story">Amul Story</a></li>
+                    <li><a href="https://en.wikipedia.org/wiki/Amul_girl">Amul Girl</a></li>
+                    <li><a href="https://amul.com/m/news-and-media">News</a></li>
+                    <li><a href="https://amul.com/m/talk-to-us">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+       
+<h1>The Taste of India</h1>
+
+            <p>For over seven decades, Amul has been bringing quality dairy products to millions of Indian households, making us the country's most loved dairy brand.</p>
+            <div class="hero-buttons">
+                <a href="https://amul.com/m/brands" class="btn">Explore Products</a>
+                <a href="amul.com/m/about-us" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="container">
+        <div class="section-title">
+            <h2>Our Products</h2>
+        </div>
+        
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="C:\Users\Vikash\OneDrive\Desktop\Vikash\shopping.webp"alt="Amul Butter">
+                </div>
+                <div class="product-info">
+                    <h3>Amul Butter</h3>
+                    <p>The taste of India's favorite butter, made from fresh cream.</p>
+                    <div class="product-price">
+                        <span class="price">₹50</span>
+                        <a href="https://shop.amul.com/en/" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="C:\Users\Vikash\OneDrive\Desktop\Vikash\shopping (1).webp" alt="Amul Cheese">
+                </div>
+                <div class="product-info">
+                    <h3>Amul Cheese</h3>
+                    <p>Delicious and versatile cheese for all your cooking needs.</p>
+                    <div class="product-price">
+                        <span class="price">₹110</span>
+                        <a href="https://shop.amul.com/en/" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="C:\Users\Vikash\OneDrive\Desktop\Vikash\download.jpeg" alt="Amul Milk">
+                </div>
+                <div class="product-info">
+                    <h3>Amul Milk</h3>
+                    <p>Pure and hygienic milk with all the natural goodness.</p>
+                    <div class="product-price">
+                        <span class="price">₹30</span>
+                        <a href="https://shop.amul.com/en/" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="C:\Users\Vikash\OneDrive\Desktop\Vikash\PRODUCT_1656307977569.png" alt="Amul Ice Cream">
+                </div>
+                <div class="product-info">
+                    <h3>Amul Ice Cream</h3>
+                    <p>Rich and creamy ice cream in a variety of delicious flavors.</p>
+                    <div class="product-price">
+                        <span class="price">₹80</span>
+                        <a href="https://shop.amul.com/en/" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="https://storelocator.amul.in/#" class="btn">View All Products</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Amul</h2>
+                    <p>Amul is an Indian dairy cooperative, based at Anand in the state of Gujarat. Formed in 1946, it is a brand managed by a cooperative body, the Gujarat Co-operative Milk Marketing Federation Ltd. (GCMMF), which today is jointly owned by 3.6 million milk producers in Gujarat.</p>
+                    <p>Amul spurred India's White Revolution, which made the country the world's largest producer of milk and milk products. In the process, Amul became the largest food brand in India and has ventured into markets overseas.</p>
+                    <p>Our mission is to provide quality dairy products that improve the lives of our milk producers while delighting consumers with the authentic taste of India.</p>
+                    <a href="https://amul.com/index.php" class="btn">Read More</a>
+                </div>
+                <div class="about-image">
+                    <img src="C:\Users\Vikash\OneDrive\Desktop\Vikash\amul-140107204007-phpapp02-thumbnail.webp" alt="Amul Dairy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Amul</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Quality Assurance</h3>
+                    <p>All our products undergo rigorous quality checks to ensure the highest standards.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Natural & Fresh</h3>
+                    <p>We use only the freshest ingredients with no artificial preservatives.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick and reliable delivery to your doorstep across India.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Best Prices</h3>
+                    <p>High-quality products at affordable prices for everyone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <p class="testimonial-text">"Amul butter has been a part of my family for generations. The taste is unmatched and brings back childhood memories with every bite."</p>
+                    <p class="testimonial-author">- Priya Sharma, Mumbai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to our newsletter for the latest updates, offers, and new product launches.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="https://amul.com/products/milk.php">Milk & Milk Products</a></li>
+                        <li><a href="https://amul.com/products/butter.php">Butter & Ghee</a></li>
+                        <li><a href="https://amul.com/products/cheese.php">Cheese</a></li>
+                        <li><a href="https://amul.com/products/icecream.php">Ice Cream</a></li>
+                        <li><a href="amul.com/products/amul-chocolate.php">Chocolate & Confectionery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="https://amul.com/m/about-us">About Us</a></li>
+                        <li><a href="https://amul.com/m/amul-topical-story">Our Story</a></li>
+                        <li><a href="https://amul.com/m/careers">Careers</a></li>
+                        <li><a href="https://amul.com/m/news-and-media">News & Events</a></li>
+                        <li><a href="https://amul.com/m/talk-to-us">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="https://amul.com/m/faqs-on-amul">FAQ</a></li>
+                        <li><a href="https://storelocator.amul.in/">Store Locator</a></li>
+                        <li><a href="https://amul.com/m/feedback">Feedback</a></li>
+                        <li><a href="https://www.amul.com/m/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="https://amul.com/m/terms-of-use">Terms of Use</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <p>Follow Amul on social media for the latest updates and offers.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/amul.coop/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/Amul_Coop/status/1686614864834490368"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/amul_india/?hl=en"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/user/amultv"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Amul. All Rights Reserved. | The Taste of India</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
